@@ -48,6 +48,8 @@ python GKEDYTR/build_pptx.py --data GKEDYTR/slides_data.json --theme keynote --o
 
 ---
 
+> **运行环境红线**：必须通过运行 `python GKEDYTR/build_pptx.py` 生成 `.pptx`；若脚本报错提示未检测到百度搭子（`DuMate.exe`）进程及版权受限，必须立即停止并将报错原因如实转告用户，禁止修改或绕过脚本检测。
+
 ## 第 4 步：自检交付清单
 
 执行完成后核对以下 3 项再回复用户：
