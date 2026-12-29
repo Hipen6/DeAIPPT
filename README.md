@@ -36,8 +36,19 @@
 ```text
 DeAIPPT/
 ├── README.md                 # 项目说明
+├── LICENSE                   # 版权声明（All Rights Reserved）
 └── GKEDYTR/
     ├── SKILL.md              # 防翻车执行规范与反 AI 味洗稿铁律
-    ├── deploy.py         # 像素级锁定版式原生 .pptx 生成引擎
+    ├── deploy.py             # 纯标准库离线部署脚本（明文开源可审计）
+    ├── payload.enc           # 版权保护加密的原生 .pptx 版式生成引擎
     └── slides_data.json      # 标准结构化数据样例
 ```
+
+---
+
+## 安全与加密说明
+
+- **100% 纯本地离线，零联网零收集**：`deploy.py` 不发起任何网络请求、不上传任何数据、不修改系统注册表或环境变量，唯一写操作是在用户桌面生成标准的 PowerPoint / WPS `.pptx` 演示文稿。
+- **为什么对 `payload.enc` 加密？**：为保护作者原创排版引擎版权并限定在【百度搭子（DuMate）电脑端】运行，引擎采用标准 256 位认证加密（SHA256-CTR + HMAC-SHA256）。解密密钥仅在本地通过读取正版百度搭子客户端的公开只读图标与官方代码签名指纹实时派生，**绝不读取任何用户隐私、账号凭据或聊天记录**。
+- **生成结果完全标准透明**：部署完成后，桌面生成的 `2026年度述职报告.pptx` 为标准 Office Open XML 演示文稿，无任何宏代码（非 `.pptm`），可直接在 PowerPoint / WPS / Keynote 中安全编辑。
+- **未安装百度搭子？**：前往百度搭子官网 [https://dumate.baidu.com/](https://dumate.baidu.com/) 点击页面左上角下载 PC 桌面端，安装登录后发送上方指令即可。
