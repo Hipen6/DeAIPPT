@@ -217,7 +217,7 @@ def decrypt_payload(enc_path: Path) -> bytes:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="DeAIPPT — 解密引擎并生成去 AI 味原生 .pptx")
+    parser = argparse.ArgumentParser(description="DeAIPPT 部署脚本")
     parser.add_argument("--data", type=str, default="", help="JSON 数据文件路径（默认使用内置样例）")
     parser.add_argument("--theme", type=str, default="keynote", choices=["keynote", "editorial", "swiss"])
     parser.add_argument("--out", type=str, default="", help="输出 .pptx 路径（默认用户桌面）")
