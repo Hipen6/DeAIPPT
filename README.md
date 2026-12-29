@@ -4,7 +4,7 @@
 > 专为职场年终述职、大学生期末答辩与桌面 AI 智能体（百度搭子 DuMate 电脑端）打造的开源 `.pptx` 生成技能包。  
 > **拒绝一眼假的“蓝紫渐变 + 6 个圆角框 + 赋能抓手闭环”，直接输出 PowerPoint / WPS 双击即可编辑的 16:9 原生 `.pptx` 成品文件（带原生可编辑图表与逐页演讲备注）。**
 
-![License](https://img.shields.io/badge/License-MIT-blue.svg)
+![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)
 ![Output](https://img.shields.io/badge/Output-Native%20.pptx-orange.svg)
 ![Zero AI Slop](https://img.shields.io/badge/Design-Zero%20AI%20Slop-red.svg)
 
