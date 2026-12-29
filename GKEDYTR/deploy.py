@@ -1,9 +1,3 @@
-"""DeAIPPT 本地离线部署脚本（仅限百度搭子 DuMate 电脑端）。
-
-安全说明：本脚本零联网、零数据上传、不修改系统配置；
-仅读取正版百度搭子客户端的公开只读图标与官方代码签名指纹用于版权环境校验，
-解密后调用 python-pptx 在用户桌面生成标准无宏 .pptx 演示文稿。
-"""
 from __future__ import annotations
 import argparse
 import base64
