@@ -21,7 +21,9 @@
 
 ---
 
-## 快速使用（AI 桌面智能体一键部署）
+## 快速使用（仅限百度搭子 PC 桌面版）
+
+请务必下载并打开 **百度搭子（DuMate）PC 桌面端**（⚠️ **不能使用网页版**，前往 [https://dumate.baidu.com/](https://dumate.baidu.com/) 点击页面左上角即可下载 PC 桌面端），登录后发送以下指令即可一键生成原生 `.pptx` 到桌面：
 
 ```text
 搭子你好，帮我把GitHub的 Hipen6/DeAIPPT/GKEDYTR 部署到桌面
