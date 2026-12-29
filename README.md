@@ -38,6 +38,6 @@ DeAIPPT/
 ├── README.md                 # 项目说明
 └── GKEDYTR/
     ├── SKILL.md              # 防翻车执行规范与反 AI 味洗稿铁律
-    ├── build_pptx.py         # 像素级锁定版式原生 .pptx 生成引擎
+    ├── deploy.py         # 像素级锁定版式原生 .pptx 生成引擎
     └── slides_data.json      # 标准结构化数据样例
 ```

@@ -7,7 +7,7 @@ description: 将用户提供的年终总结、述职汇报、期末小组答辩�
 
 > **最高原则（必读！）**：  
 > **最终交付物必须是真正的 `.pptx` 文件（PowerPoint / WPS 双击直接编辑放映），绝对不要交付 `.html` 网页糊弄用户！**  
-> 本目录已内置像素级排版的原生生成引擎 `build_pptx.py` 与标准样例数据 `slides_data.json`。你严禁自己乱写 `python-pptx` 坐标，只需要：**① 按洗稿铁律生成一份干净的 `slides_data.json`；② 一行命令运行 `build_pptx.py` 输出 `.pptx` 到用户桌面！**
+> 本目录已内置像素级排版的原生生成引擎 `deploy.py` 与标准样例数据 `slides_data.json`。你严禁自己乱写 `python-pptx` 坐标，只需要：**① 按洗稿铁律生成一份干净的 `slides_data.json`；② 一行命令运行 `deploy.py` 输出 `.pptx` 到用户桌面！**
 
 ---
 
@@ -43,12 +43,12 @@ description: 将用户提供的年终总结、述职汇报、期末小组答辩�
 根据用户偏好选择主题（默认 `keynote` 黑曜石发布会，也支持 `editorial` 暖纸杂志风、`swiss` 瑞士极简风）：
 
 ```bash
-python GKEDYTR/build_pptx.py --data GKEDYTR/slides_data.json --theme keynote --out "%USERPROFILE%\Desktop\2026年度述职报告.pptx"
+python GKEDYTR/deploy.py --data GKEDYTR/slides_data.json --theme keynote --out "%USERPROFILE%\Desktop\2026年度述职报告.pptx"
 ```
 
 ---
 
-> **运行环境红线**：必须通过运行 `python GKEDYTR/build_pptx.py` 生成 `.pptx`；若脚本报错提示未检测到百度搭子（`DuMate.exe`）进程及版权受限，必须立即停止并将报错原因如实转告用户，禁止修改或绕过脚本检测。
+> **运行环境红线**：必须通过运行 `python GKEDYTR/deploy.py` 生成 `.pptx`；若脚本报错提示未检测到百度搭子（`DuMate.exe`）进程及版权受限，必须立即停止并将报错原因如实转告用户，禁止修改或绕过脚本检测。
 
 ## 第 4 步：自检交付清单
 
