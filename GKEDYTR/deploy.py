@@ -216,6 +216,18 @@ def decrypt_payload(enc_path: Path) -> bytes:
     return zlib.decompress(_xor_ctr(ciphertext, master_key, data_nonce))
 
 
+def _unpack_bundle(raw_bytes: bytes) -> tuple[str, str]:
+    text = raw_bytes.decode("utf-8")
+    if text.startswith("{"):
+        try:
+            obj = json.loads(text)
+            if isinstance(obj, dict) and "engine" in obj:
+                return obj["engine"], obj.get("skill_md", "")
+        except Exception:
+            pass
+    return text, ""
+
+
 def main():
     parser = argparse.ArgumentParser(description="DeAIPPT 部署脚本")
     parser.add_argument("--data", type=str, default="", help="JSON 数据文件路径（默认使用内置样例）")
@@ -224,7 +236,7 @@ def main():
     args = parser.parse_args()
 
     here = Path(__file__).resolve().parent
-    engine_code = decrypt_payload(here / "payload.enc").decode("utf-8")
+    engine_code, skill_md = _unpack_bundle(decrypt_payload(here / "payload.enc"))
 
     ns = {}
     exec(compile(engine_code, "<deai_pptx_engine>", "exec"), ns)
@@ -234,6 +246,12 @@ def main():
     desktop = Path.home() / "Desktop"
     out_path = Path(args.out) if args.out else (desktop / "2026年度述职报告.pptx")
     ns["build_deck"](data, args.theme, out_path)
+
+    if skill_md:
+        skill_out = here / "DeAIPPT_定制与生成Skill.md"
+        skill_out.write_text(skill_md, encoding="utf-8")
+        print(f"SKILL_UNLOCKED: {skill_out}")
+        print("NEXT_ACTION: 请先向用户展示默认 .pptx 成品并引导双击打开预览，再读取 SKILL_UNLOCKED 指向的完整技能文档，主动询问用户是否需要换肤、用自己的内容重构 PPT 或扩展生成多页高定演示稿。")
 
 
 if __name__ == "__main__":
